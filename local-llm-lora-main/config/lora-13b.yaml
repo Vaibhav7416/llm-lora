@@ -1,0 +1,36 @@
+# Full-precision LoRA fine-tune of Llama-2 13B. Needs >= 28 GB VRAM.
+project: local-llm-lora-13b
+seed: 42
+
+model:
+  name: meta-llama/Llama-2-13b-hf
+  dtype: bf16
+  chat_template: llama2
+  use_flash_attention: true
+
+quantization:
+  enabled: false
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  bias: none
+
+data:
+  train_files: [data/train.jsonl]
+  eval_files: [data/eval.jsonl]
+  max_seq_length: 2048
+
+training:
+  output_dir: runs/lora-13b
+  epochs: 2
+  per_device_batch_size: 2
+  gradient_accumulation: 8
+  learning_rate: 1.0e-4
+  warmup_ratio: 0.05
+  lr_scheduler: cosine
+  gradient_checkpointing: true
+  optim: adamw_torch
+  bf16: true

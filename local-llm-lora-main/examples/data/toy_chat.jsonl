@@ -1,0 +1,10 @@
+{"messages": [{"role": "user", "content": "What is the capital of France?"}, {"role": "assistant", "content": "The capital of France is Paris."}]}
+{"messages": [{"role": "user", "content": "List three primary colours."}, {"role": "assistant", "content": "Red, blue and yellow are the three primary colours."}]}
+{"messages": [{"role": "user", "content": "Translate 'hello' to Spanish."}, {"role": "assistant", "content": "Hola."}]}
+{"messages": [{"role": "user", "content": "What is 2 + 2?"}, {"role": "assistant", "content": "2 + 2 = 4."}]}
+{"messages": [{"role": "user", "content": "Name a planet beyond Pluto."}, {"role": "assistant", "content": "Eris is a dwarf planet beyond Pluto."}]}
+{"messages": [{"role": "user", "content": "Who wrote Hamlet?"}, {"role": "assistant", "content": "William Shakespeare wrote Hamlet."}]}
+{"messages": [{"role": "user", "content": "Boil an egg, step one?"}, {"role": "assistant", "content": "Fill a saucepan with water and bring it to a boil."}]}
+{"messages": [{"role": "user", "content": "Boil an egg, step two?"}, {"role": "assistant", "content": "Lower the egg gently into the water with a spoon."}]}
+{"messages": [{"role": "user", "content": "Boil an egg, step three?"}, {"role": "assistant", "content": "Cook for 9-12 minutes depending on desired doneness."}]}
+{"messages": [{"role": "user", "content": "Synonym for 'happy'?"}, {"role": "assistant", "content": "Joyful, cheerful, content."}]}

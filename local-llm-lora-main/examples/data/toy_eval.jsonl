@@ -1,0 +1,4 @@
+{"messages": [{"role": "user", "content": "Capital of Japan?"}, {"role": "assistant", "content": "Tokyo."}]}
+{"messages": [{"role": "user", "content": "Translate 'goodbye' to French."}, {"role": "assistant", "content": "Au revoir."}]}
+{"messages": [{"role": "user", "content": "How many planets in our solar system?"}, {"role": "assistant", "content": "Eight."}]}
+{"messages": [{"role": "user", "content": "Author of 1984?"}, {"role": "assistant", "content": "George Orwell."}]}

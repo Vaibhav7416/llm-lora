@@ -1,0 +1,78 @@
+# Sane defaults. Override on the CLI with `--section.field value`.
+project: local-llm-lora
+seed: 42
+deterministic: true
+
+model:
+  name: meta-llama/Llama-2-7b-hf
+  revision: main
+  dtype: auto           # auto | fp16 | bf16 | fp32
+  trust_remote_code: false
+  device_map: auto
+  chat_template: auto   # auto | llama2 | mistral | qwen | chatml | alpaca | sharegpt
+  use_flash_attention: false
+
+quantization:
+  enabled: true
+  bits: 4               # 4 | 8
+  quant_type: nf4       # nf4 | fp4
+  double_quant: true
+  compute_dtype: bf16
+
+lora:
+  enabled: true
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]
+  bias: none
+  task_type: CAUSAL_LM
+
+data:
+  train_files: []
+  eval_files: []
+  max_seq_length: 2048
+  packing: false
+  eval_split: 0.05
+  shuffle_seed: 42
+
+training:
+  output_dir: runs/default
+  epochs: 1
+  per_device_batch_size: 8
+  gradient_accumulation: 1
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  lr_scheduler: cosine
+  gradient_checkpointing: true
+  optim: paged_adamw_8bit
+  logging_steps: 10
+  save_steps: 200
+  eval_steps: 200
+  save_total_limit: 3
+  bf16: true
+  tf32: true
+  seed: 42
+
+eval:
+  max_new_tokens: 256
+  temperature: 0.0
+  top_p: 1.0
+  batch_size: 4
+
+export:
+  out_dir: artifacts/default
+  merge_dtype: bf16
+  gguf_quantization: q4_k_m
+
+serving:
+  host: 0.0.0.0
+  port: 8000
+  engine: auto          # auto | vllm | transformers
+  max_model_len: 4096
+  gpu_memory_utilization: 0.90
+
+logging:
+  backend: console      # console | mlflow | wandb | json
+  level: INFO

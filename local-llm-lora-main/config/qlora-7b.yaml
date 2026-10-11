@@ -1,0 +1,45 @@
+# 4-bit QLoRA fine-tune of a Llama-2 7B on a single 16 GB consumer GPU.
+project: local-llm-lora-7b-qlora
+seed: 42
+
+model:
+  name: meta-llama/Llama-2-7b-hf
+  dtype: bf16
+  chat_template: llama2
+  use_flash_attention: true
+
+quantization:
+  enabled: true
+  bits: 4
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: bf16
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+  bias: none
+
+data:
+  train_files: [data/train.jsonl]
+  eval_files: [data/eval.jsonl]
+  max_seq_length: 2048
+  packing: false
+
+training:
+  output_dir: runs/qlora-7b
+  epochs: 3
+  per_device_batch_size: 4
+  gradient_accumulation: 4
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.03
+  lr_scheduler: cosine
+  gradient_checkpointing: true
+  optim: paged_adamw_8bit
+  bf16: true
+
+logging:
+  backend: mlflow
+  level: INFO
