@@ -8,8 +8,7 @@ version = "0.4.1"
 description = "Fine-tune local LLMs with LoRA / QLoRA: PEFT training scripts, chat-template dataset prep, 4-bit quantization, GGUF/Ollama export and a FastAPI inference server."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
-authors = [{ name = "Tai Nguyen", email = "tai@tai-nguyen.dev" }]
+authors = [{ name = "V.B.Sai Vaibhav Reddy" }]
 keywords = ["llm", "lora", "qlora", "peft", "gguf", "ollama", "inference"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -60,11 +59,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/tai-nguyen/local-llm-lora"
-Documentation = "https://github.com/tai-nguyen/local-llm-lora/blob/main/docs/ARCHITECTURE.md"
-Repository = "https://github.com/tai-nguyen/local-llm-lora"
-Issues = "https://github.com/tai-nguyen/local-llm-lora/issues"
-
+Homepage = "https://github.com/Vaibhav7416/llm-lora"
+Documentation = "https://github.com/Vaibhav7416/llm-lora/tree/main/local-llm-lora-main/docs"
+Repository = "https://github.com/Vaibhav7416/llm-lora"
+Issues = "https://github.com/Vaibhav7416/llm-lora/issues"
 [project.scripts]
 llmlora = "local_llm_lora.cli:app"
 
